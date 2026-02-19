@@ -1,0 +1,122 @@
+<div class="container">
+  <div class="header">
+    <h2>Productos</h2>
+    <button type="button" (click)="goNew()">+ Nuevo</button>
+  </div>
+
+  <p *ngIf="loading">Cargando...</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <!-- Filtros -->
+  <!-- Si no hay loading ni error, mostramos los filtros -->
+  <!-- *ngIf="!loading && !error" es equivalente a *ngIf="!(loading || error)" -->
+  <div class="filters" *ngIf="!loading && !error">
+    <input
+      class="filter"
+      type="number"
+      placeholder="Filtrar ID"
+      [value]="filters.id"
+      (input)="setFilter('id', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="text"
+      placeholder="Filtrar Nombre"
+      [value]="filters.name"
+      (input)="setFilter('name', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="text"
+      placeholder="Filtrar Descripción"
+      [value]="filters.description"
+      (input)="setFilter('description', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="number"
+      placeholder="Precio min"
+      [value]="filters.priceMin"
+      (input)="setFilter('priceMin', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="number"
+      placeholder="Precio max"
+      [value]="filters.priceMax"
+      (input)="setFilter('priceMax', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="number"
+      placeholder="Stock min"
+      [value]="filters.stockMin"
+      (input)="setFilter('stockMin', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="number"
+      placeholder="Stock max"
+      [value]="filters.stockMax"
+      (input)="setFilter('stockMax', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="date"
+      [value]="filters.createdFrom"
+      (input)="setFilter('createdFrom', $any($event.target).value)"
+    />
+
+    <input
+      class="filter"
+      type="date"
+      [value]="filters.createdTo"
+      (input)="setFilter('createdTo', $any($event.target).value)"
+    />
+
+    <button class="btn" type="button" (click)="resetFilters()">Limpiar</button>
+  </div>
+
+  <!--/** Si no hay loading ni error, mostramos la tabla */
+  //*ngIf="!loading && !error" es equivalente a *ngIf="!(loading || error)" -->
+
+  <table *ngIf="!loading && !error" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Creado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of filteredProducts; trackBy: trackById">
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.description || '-' }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.stock }}</td>
+        <td>{{ p.createdAt | date: 'yyyy-MM-dd HH:mm' }}</td>
+        <td class="actions">
+          <button type="button" (click)="goEdit(p.id)">Editar</button> 
+          <button type="button" (click)="remove(p)">Eliminar</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="products.length === 0">
+        <td colspan="7" class="empty">No hay productos</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
